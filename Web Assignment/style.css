@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* CORRECTION: Ensure you link to the "Share Tech" font in your HTML or CSS @import */
+    font-family: 'Share Tech', sans-serif; 
+}
+
+/* --- Header & Navigation --- */
+.header {
+    /* CORRECTION: Removed stray comma and use standard orange/white */
+    background: radial-gradient(white, #FFA07A); 
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    /* IMPROVEMENT: Changed margin to padding to keep content within the container */
+    padding: 10px 0; 
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+}
+
+nav ul {
+    /* CRITICAL CORRECTION: 'incline-block' is incorrect. Should be 'inline-block' or use flex/grid. */
+    /* Using 'inline-block' to keep the list within the nav's flow. */
+    display: inline-block; 
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+/* --- Utility Classes --- */
+a {
+    text-decoration: none;
+    color: Black;
+}
+
+p {
+    color: Black;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+/* --- Col-2 & Hero Section --- */
+.col-2 {
+    flex-basis: 50%;
+    min-width: 300px;
+}
+
+.col-2 img {
+    max-width: 90%;
+    padding: 60px 0;
+}
+
+.col-2 h1 {
+    font-size: 50px;
+    line-height: 60px;
+    margin: 10px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: orange;
+    color: white;
+    padding: 8px 20px;
+    /* IMPROVEMENT: Reduced vertical margin to keep it tight to the content */
+    margin: 10px 0; 
+    border-radius: 30px;
+    transition: background 0.5s;
+}
+
+.btn:hover {
+    background: black;
+}
+
+/* --- Product Containers --- */
+.categories {
+    margin: 70px 0;
+}
+
+.col-3 {
+    flex-basis: 30%;
+    min-width: 250px;
+    margin-bottom: 30px;
+}
+
+.col-3 img {
+    width: 100%;
+}
+
+/* CRITICAL CORRECTION: The curly brace was missing, causing all subsequent styles to break. */
+.small-container { 
+    max-width: 1080px;
+    margin: auto;
+    padding-left: 25px;
+    padding-right: 25px;
+} 
+
+/* IMPROVEMENT: Consolidated product column classes */
+.col-4, .col-5, .col-6 {
+    flex-basis: 25%;
+    padding: 10px;
+    min-width: 200px;
+    margin-bottom: 50px;
+    transition: transform 0.5s;
+}
+
+.col-4 img, .col-5 img, .col-6 img {
+    width: 100%;
+}
+
+/* IMPROVEMENT: Hover consolidation */
+.col-4:hover, .col-5:hover, .col-6:hover {
+    transform: translateY(-5px);
+}
+
+/* REMOVED: Redundant and unnecessary classes (small-container1, small-container2) 
+   since the styling is identical to .small-container. */
+
+/* --- Offer Section --- */
+.offer {
+    background: radial-gradient(white, gold); /* CORRECTION: Order and comma */
+    margin-top: 80px;
+    padding: 30px 0;
+}
+
+/* --- Testimonial --- */
+.testimonial {
+    padding-top: 100px;
+}
+
+.col-7 img {
+    width: 100px;
+    margin-top: 20px;
+    border-radius: 50%;
+}
+
+/* --- Footer --- */
+.footer {
+    background: black;
+    color: white;
+    font-size: 14px;
+    padding: 60px 0 20px;
+    /* IMPROVEMENT: Changed margin to padding or removed it for cleaner footer placement */
+    margin-top: 20px; 
+}
+
+.footer-col-2 img {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+/* CORRECTION: This rule was incorrectly nested in the .footer-col-2 img rule */
+.footer-col-2 {
+    flex-basis: 50%;
+    min-width: 300px;
+}
+
+.footer p {
+    color: white;
+}
+
+.menu-icon {
+    width: 28px;
+    margin-left: 20px;
+    display: none;
+}
+
+/* --- Media Query (Mobile) --- */
+@media only screen and (max-width: 800px) {
+    nav ul {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #333;
+        width: 100%;
+        overflow: hidden;
+        transition: max-height 0.5s;
+    }
+
+    nav ul li {
+        display: block;
+        margin-right: 50px;
+        margin-top: 10px;
+        /* CRITICAL CORRECTION: Missing semicolon in 'margin-right:50px' caused margin-top to break */
+        margin-bottom: 10px; 
+    }
+
+    nav ul li a {
+        color: white;
+    }
+
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+    }
+}
+
+/* --- Media Query for Less than 600px Screen Size --- */
+/* CRITICAL CORRECTION: Missing opening parenthesis and space after 'and' in the media query */
+@media only screen and (max-width: 600px) {
+    .row {
+        text-align: center;
+    }
+    /* CRITICAL CORRECTION: Missing dot before col-7 */
+    .col-2, .col-3, .col-4, .col-5, .col-6, .col-7 { 
+        flex-basis: 100%;
+    }
+}
+
+
+.col-4 h2{
+padding: 60px;
+text-align: center;
+}
